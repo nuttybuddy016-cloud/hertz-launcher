@@ -1,0 +1,17 @@
+name: Build exe
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install minecraft-launcher-lib pillow pypresence pyinstaller
+      - run: pyinstaller --onefile --windowed --name HertzLauncher --collect-data minecraft_launcher_lib hertz_launcher.py
+      - run: gh release create "build-${{ github.run_number }}" dist/HertzLauncher.exe --title "Hertz Launcher" --notes "Windows download"
+        env:
+          GH_TOKEN: ${{ github.token }}
