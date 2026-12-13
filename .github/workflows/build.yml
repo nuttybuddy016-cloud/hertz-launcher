@@ -11,7 +11,9 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install minecraft-launcher-lib pillow pypresence pyinstaller
-      - run: pyinstaller --onefile --windowed --name HertzLauncher --collect-data minecraft_launcher_lib hertz_launcher.py
+      - run: |
+          python -c "from PIL import Image,ImageDraw; im=Image.new('RGBA',(256,256),'#17132b'); d=ImageDraw.Draw(im); [d.rounded_rectangle((34+i*28,128-h,54+i*28,128+h),10,fill='#62e6ff') for i,h in enumerate([28,62,96,44,96,62,28])]; im.save('hertz.ico')"
+      - run: pyinstaller --onefile --windowed --icon hertz.ico --name HertzLauncher --collect-data minecraft_launcher_lib hertz_launcher.py
       - run: gh release create "build-${{ github.run_number }}" dist/HertzLauncher.exe --title "Hertz Launcher" --notes "Windows download"
         env:
           GH_TOKEN: ${{ github.token }}
