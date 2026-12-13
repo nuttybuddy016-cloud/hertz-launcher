@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hertz Launcher</title>
+<meta name="claude:search" content="A website for Hertz Launcher, a fan-made desktop launcher for Minecraft: Java Edition. It shows the features, setup steps and a Windows download, in dark purple with animated sound-wave bars.">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;--bg:#17132b;--card:#231d40;--fg:#f1eefc;--muted:#a9a2cc;--lit:#62e6ff;--ink:#100d20;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+main{max-width:880px;margin:auto;padding:0 20px 48px}
+header{text-align:center;padding:64px 0 32px}
+h1{font-size:clamp(2.4rem,9vw,4.5rem);margin:0;line-height:1.1}
+h2{margin:48px 0 16px}
+p.lead{color:var(--muted);font-size:1.15rem}
+#wave{display:flex;gap:5px;justify-content:center;align-items:center;height:90px;overflow:hidden}
+#wave i{flex:0 0 6px;border-radius:3px;background:var(--lit);height:70px;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{50%{transform:scaleY(.2)}}
+@media (prefers-reduced-motion:reduce){#wave i{animation:none}}
+.button{display:inline-block;background:var(--lit);color:var(--ink);font-weight:700;padding:14px 28px;border-radius:14px;text-decoration:none}
+.button:hover,.button:focus-visible{filter:brightness(1.15);outline:2px solid var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.grid div{background:var(--card);border-radius:18px;padding:18px}
+.grid b{display:block}
+.grid span{color:var(--muted)}
+code{display:block;background:var(--ink);padding:10px 14px;border-radius:10px;overflow-x:auto;white-space:nowrap}
+footer{color:var(--muted);font-size:.85rem;margin-top:48px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div id="wave" aria-hidden="true"></div>
+<h1>Hertz Launcher</h1>
+<p class="lead">Your Minecraft instances, mods and servers in one place.</p>
+<a class="button" href="https://github.com/nuttybuddy016-cloud/hertz-launcher/releases/latest/download/HertzLauncher.exe" target="_blank" rel="noopener">Download for Windows</a>
+<p class="lead">In development: signing in and playing are waiting on Mojang’s approval.</p>
+</header>
+
+<h2>What’s inside</h2>
+<div class="grid">
+<div><b>Instances</b><span>Separate mods and worlds for each setup.</span></div>
+<div><b>Mod browser</b><span>Add, switch off and update mods from Modrinth.</span></div>
+<div><b>PvP preset</b><span>Fabric with performance mods.</span></div>
+<div><b>Share codes</b><span>Claim your own HERTZ- code for a setup.</span></div>
+<div><b>World backups</b><span>Zip your worlds with one click.</span></div>
+<div><b>Your style</b><span>Card pictures, title backgrounds and themes.</span></div>
+</div>
+
+<h2>Set it up on Windows</h2>
+<p>1. Press <strong>Download for Windows</strong>.</p>
+<p>2. Double-click <strong>HertzLauncher.exe</strong>. No Python needed. If Windows warns you, only continue if you got it from this page.</p>
+<p>3. Keep the file somewhere handy, such as your desktop.</p>
+<p>You need to own Minecraft: Java Edition.</p>
+
+<footer>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</footer>
+</main>
+<script>
+const wave = document.getElementById('wave');
+for (let n = 0; n < 40; n++) {
+  const bar = document.createElement('i');
+  bar.style.height = 16 + 70 * Math.abs(Math.sin(n / 3) * Math.cos(n / 8)) + 'px';
+  bar.style.animationDelay = -n * 0.08 + 's';
+  wave.appendChild(bar);
+}
+</script>
+</body>
+</html>
