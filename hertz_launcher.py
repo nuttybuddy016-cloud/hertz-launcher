@@ -1055,7 +1055,24 @@ class Launcher:
         self.background(job)
 
 
+def make_shortcut():
+    """Put the .exe on the desktop the first time it runs from a new place."""
+    config = load_config()
+    if not getattr(sys, "frozen", False) or config.get("shortcut") == sys.executable:
+        return
+    exe = sys.executable.replace("'", "''")
+    script = ("$s=(New-Object -ComObject WScript.Shell).CreateShortcut("
+              "[Environment]::GetFolderPath('Desktop')+'\\Hertz Launcher.lnk');"
+              f"$s.TargetPath='{exe}';$s.Arguments='';$s.IconLocation='{exe},0';$s.Save()")
+    done = subprocess.run(["powershell", "-NoProfile", "-Command", script],
+                          creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    if done.returncode == 0:
+        config["shortcut"] = sys.executable
+        save_config(config)
+
+
 if __name__ == "__main__":
+    make_shortcut()
     window = tk.Tk()
     Launcher(window)
     window.mainloop()
