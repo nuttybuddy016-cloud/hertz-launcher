@@ -11,6 +11,6 @@ A personal, non-commercial desktop launcher for Minecraft: Java Edition, written
 You need to own Minecraft: Java Edition. There is no offline or unlicensed play.
 
 ## Status
-In development. Waiting to apply for and receive Minecraft API approval.
+In development. Submitted for Minecraft API approval..
 
 Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
